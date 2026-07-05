@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Core dark canvas */
+  --color-canvas: #0b0710;
+  --color-canvas-soft: #120b1e;
+  --color-surface: #16101f;
+
+  /* Violet / purple brand ramp */
+  --color-brand-50: #f5f0ff;
+  --color-brand-100: #ece0ff;
+  --color-brand-200: #d9c2ff;
+  --color-brand-300: #bf94ff;
+  --color-brand-400: #a566ff;
+  --color-brand-500: #8b3dff;
+  --color-brand-600: #7c2af0;
+  --color-brand-700: #661fc9;
+  --color-brand-800: #4f1899;
+  --color-brand-900: #35105f;
+
+  --color-accent-pink: #ff5fb8;
+  --color-accent-cyan: #4ee8d5;
+  --color-accent-amber: #ffb946;
+
+  --color-success: #34d399;
+  --color-danger: #fb7185;
+  --color-warning: #fbbf24;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-gradient: gradient-shift 12s ease infinite;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(3deg); }
+  }
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    80%, 100% { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: theme(--color-brand-800 / 20%);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: #f3f0f7;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100svh;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: var(--color-brand-500);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme(--color-brand-800 / 60%);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme(--color-brand-700 / 80%);
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(22, 16, 31, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-brand-300), var(--color-accent-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 20% 10%, rgba(139, 61, 255, 0.35) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(255, 95, 184, 0.25) 0px, transparent 50%),
+      radial-gradient(at 90% 80%, rgba(78, 232, 213, 0.15) 0px, transparent 50%),
+      radial-gradient(at 10% 90%, rgba(124, 42, 240, 0.3) 0px, transparent 50%);
+  }
+
+  .animated-gradient {
+    background: linear-gradient(-45deg, #8b3dff, #661fc9, #ff5fb8, #4f1899);
+    background-size: 400% 400%;
+    animation: gradient-shift 12s ease infinite;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 25%,
+      rgba(255, 255, 255, 0.14) 37%,
+      rgba(255, 255, 255, 0.06) 63%
+    );
+    background-size: 400px 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+}
